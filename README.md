@@ -1,12 +1,57 @@
-# React + Vite
+# Assembly: Endgame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Assembly: Endgame** is a React-based word-guessing game inspired by classic Hangman. Guess the hidden word within a limited number of attempts to save the programming world from Assembly doom!
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Guess letters to reveal the hidden word
+- Visual feedback for correct and incorrect guesses
+- Language chips indicate remaining attempts
+- Confetti celebration on win
+- Accessible with ARIA live regions for screen readers
+- Resettable game with a new word on completion
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Component Overview
+
+This React functional component `AssemblyEndgame` manages the entire game logic and UI:
+
+- **State:**
+  - `currentWord`: The word to guess, randomly selected on start.
+  - `guessedLetters`: Array of letters guessed so far.
+
+- **Derived Values:**
+  - Calculates guesses left based on number of languages (max attempts).
+  - Determines game status: won, lost, or ongoing.
+  - Tracks last guessed letter and correctness.
+
+- **UI Sections:**
+  - Header with game title and instructions.
+  - Language chips showing progress (wrong guesses).
+  - Display of current word with revealed letters.
+  - On-screen keyboard to guess letters.
+  - Game status messages and confetti animation on win.
+  - Screen reader-friendly live regions for accessibility.
+  - New game button after game over.
+
+---
+
+## Usage
+
+Import and use the component within your React app:
+
+```jsx
+import AssemblyEndgame from './AssemblyEndgame';
+
+function App() {
+  return (
+    <div>
+      <AssemblyEndgame />
+    </div>
+  );
+}
+
+export default App;
